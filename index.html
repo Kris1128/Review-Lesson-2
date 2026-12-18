@@ -791,6 +791,20 @@ const ACTIONS = [
   { en: "I'm cooking dinner.", zh: '我正在做晚饭', emoji: '🍳' }
 ];
 
+/* 新增动作主题数据 */
+const MOTION_ACTIONS = [
+  { en: 'walk', zh: '走路', emoji: '🚶' },
+  { en: 'run', zh: '跑步', emoji: '🏃' },
+  { en: 'tiptoe', zh: '垫脚尖走', emoji: '🩰' },
+  { en: 'hop', zh: '单脚跳', emoji: '🐇' },
+  { en: 'jump', zh: '双脚跳', emoji: '🦘' },
+  { en: 'swim', zh: '游泳', emoji: '🏊' },
+  { en: 'stop', zh: '停止', emoji: '🛑' },
+  { en: 'sleep', zh: '睡觉', emoji: '😴' },
+  { en: 'stomp', zh: '跺脚', emoji: '👞' },
+  { en: 'dance', zh: '跳舞', emoji: '💃' }
+];
+
 const TIMES = [
   { h: 5, m: 0 }, { h: 8, m: 0 }, { h: 3, m: 0 }, { h: 10, m: 0 }, { h: 12, m: 0 },
   { h: 6, m: 30 }, { h: 9, m: 30 }, { h: 2, m: 30 }, { h: 11, m: 30 },
@@ -1028,6 +1042,15 @@ const TOPICS = [
       { id: 'zh2en', name: '中英配对', icon: '🀄', desc: '看中文，选出英文单词', build: () => buildZh2En([...ROOMS, ...THINGS]) },
       { id: 'act2en', name: '活动句子', icon: '🎬', desc: '看中文，选出正确的英文句子', build: buildAct2En }
     ]
+  },
+  /* 新增动作主题 */
+  {
+    id: 'motion', name: '动作 Actions', icon: '🏃', color: '#eef7f0',
+    games: [
+      { id: 'listen', name: '听音选单词', icon: '🎧', desc: '听单词，选出正确的动作', build: () => buildListen(MOTION_ACTIONS, 'en', '🎧 听一听，选出正确的动作单词') },
+      { id: 'zh2en', name: '中英配对', icon: '🀄', desc: '看中文，选出英文单词', build: () => buildZh2En(MOTION_ACTIONS) },
+      { id: 'pic2en', name: '看图选词', icon: '🖼️', desc: '看动作图，选出英文单词', build: () => buildPic2En(MOTION_ACTIONS) }
+    ]
   }
 ];
 
@@ -1040,7 +1063,7 @@ function showHome() {
   app.innerHTML = `
     <div class="home">
       <h1 class="home-title">🌈 英语复习乐园</h1>
-      <p class="home-sub">第二学期 · 7 大主题 · 边玩边复习</p>
+      <p class="home-sub">第二学期 · 8 大主题 · 边玩边复习</p>
       <div class="topic-grid">
         ${TOPICS.map(t => `
           <button class="topic-card" data-id="${t.id}" style="background:${t.color}">
